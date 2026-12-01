@@ -1,8 +1,9 @@
 package com.example.saborlocal
 
-// Data class propia con 3 datos, uno numérico declarado con var (Indicador 11)
+// Data class propia con datos de la visita y contador numérico mutable con var.
 data class Visita(
     val restaurante: String,
+    val tipoComida: String,
     val comentario: String,
     var visitas: Int
 )
