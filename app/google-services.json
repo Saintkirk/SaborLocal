@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "393227066597",
+    "project_id": "saborlocal-2c984",
+    "storage_bucket": "saborlocal-2c984.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:393227066597:android:82d711d7f2776c1858080c",
+        "android_client_info": {
+          "package_name": "com.example.saborlocal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFjIi-806XncQsOqhc1jBA6GzTH8Y060Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

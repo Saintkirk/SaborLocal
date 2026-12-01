@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
 
 class ListaActivity : AppCompatActivity() {
 
@@ -52,13 +53,16 @@ class ListaActivity : AppCompatActivity() {
         }
 
         btnSalir.setOnClickListener {
+            // Cerrar sesión en Firebase (Actividad 3)
+            FirebaseAuth.getInstance().signOut()
+
             val intent = Intent(this, LoginActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
             finish()
         }
 
-        // --- Configurar el RecyclerView (Indicador 11) ---
+        // --- Configurar el RecyclerView (Actividad 2) ---
         rvVisitas.layoutManager = LinearLayoutManager(this)
 
         // Conectamos el adaptador y definimos qué pasa al tocar la fila (Indicador 13)
