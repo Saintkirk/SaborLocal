@@ -9,7 +9,6 @@
     android:background="@color/fondo_pantalla"
     tools:context=".ListaActivity">
 
-    <!-- Encabezado con el título y tres botones de acción -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -29,36 +28,42 @@
             android:id="@+id/btnIA"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:src="@android:drawable/star_big_on"
             android:background="@android:color/transparent"
-            app:tint="@color/texto_principal"
-            android:contentDescription="@string/cd_ia" />
+            android:contentDescription="@string/cd_ia"
+            android:onClick="abrirIaOnClick"
+            android:src="@android:drawable/star_big_on"
+            app:tint="@color/texto_principal" />
 
         <ImageButton
             android:id="@+id/btnAgregar"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:src="@android:drawable/ic_input_add"
             android:background="@android:color/transparent"
-            app:tint="@color/texto_principal"
-            android:contentDescription="@string/cd_agregar" />
+            android:contentDescription="@string/cd_agregar"
+            android:onClick="abrirAgregarOnClick"
+            android:src="@android:drawable/ic_input_add"
+            app:tint="@color/texto_principal" />
 
         <ImageButton
             android:id="@+id/btnSalir"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:src="@android:drawable/ic_menu_close_clear_cancel"
             android:background="@android:color/transparent"
-            app:tint="@color/texto_principal"
-            android:contentDescription="@string/cd_salir" />
+            android:contentDescription="@string/cd_salir"
+            android:onClick="cerrarSesionOnClick"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="@color/texto_principal" />
+
     </LinearLayout>
 
-    <!-- RecyclerView: reemplaza al ScrollView (Indicador 11) -->
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvVisitas"
+        android:id="@+id/rvRestaurantes"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:paddingHorizontal="16dp"
-        android:clipToPadding="false" />
+        android:paddingBottom="16dp"
+        android:clipToPadding="false"
+        tools:listitem="@layout/item_visita" />
+
 </LinearLayout>
