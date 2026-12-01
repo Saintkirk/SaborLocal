@@ -36,16 +36,17 @@
 
         <!--
             ImageButton: volver a la lista. id: btnVolverIA.
-            app:tint: color del ícono desde colors.xml, para que tenga contraste en modo claro y oscuro.
+            onClick: llama a volverIaOnClick en IaActivity.
         -->
         <ImageButton
             android:id="@+id/btnVolverIA"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:src="@android:drawable/ic_menu_close_clear_cancel"
             android:background="@android:color/transparent"
-            app:tint="@color/texto_principal"
-            android:contentDescription="@string/cd_volver" />
+            android:contentDescription="@string/cd_volver"
+            android:onClick="volverIaOnClick"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="@color/texto_principal" />
     </LinearLayout>
 
     <!--
@@ -90,13 +91,17 @@
             android:inputType="textMultiLine"
             android:minLines="3" />
 
-        <!-- Button: pide las recomendaciones. id: btnRecomendarIA. Estilo propio Estilo.Boton.Principal. -->
+        <!--
+            Button: pide las recomendaciones. id: btnRecomendarIA.
+            onClick: llama a recomendarIaOnClick en IaActivity.
+        -->
         <Button
             android:id="@+id/btnRecomendarIA"
             style="@style/Estilo.Boton.Principal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="8dp"
+            android:onClick="recomendarIaOnClick"
             android:text="@string/ia_boton" />
 
         <!-- TextView: etiqueta del área de respuesta. textStyle: negrita. -->
