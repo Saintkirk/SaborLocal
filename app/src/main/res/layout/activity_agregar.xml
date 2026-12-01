@@ -44,7 +44,7 @@
 
             <!--
                 ImageButton: volver a la lista. id: btnVolverAgregar.
-                app:tint: color del ícono desde colors.xml, para que tenga contraste en modo claro y oscuro.
+                onClick: llama a volverAgregarOnClick en AgregarActivity.
             -->
             <ImageButton
                 android:id="@+id/btnVolverAgregar"
@@ -52,6 +52,7 @@
                 android:layout_height="48dp"
                 android:src="@android:drawable/ic_menu_close_clear_cancel"
                 android:background="@android:color/transparent"
+                android:onClick="volverAgregarOnClick"
                 app:tint="@color/texto_principal"
                 android:contentDescription="@string/cd_volver" />
         </LinearLayout>
@@ -188,13 +189,17 @@
             android:inputType="textMultiLine"
             android:minLines="4" />
 
-        <!-- Button: guarda la reseña. id: btnGuardarResena. Estilo propio Estilo.Boton.Principal. -->
+        <!--
+            Button: guarda/busca la reseña. id: btnGuardarResena.
+            onClick: llama a guardarResenaOnClick en AgregarActivity.
+        -->
         <Button
             android:id="@+id/btnGuardarResena"
             style="@style/Estilo.Boton.Principal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
+            android:onClick="guardarResenaOnClick"
             android:text="@string/agregar_guardar" />
 
     </LinearLayout>
