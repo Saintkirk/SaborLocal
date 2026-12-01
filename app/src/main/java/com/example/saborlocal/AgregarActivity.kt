@@ -45,7 +45,7 @@ class AgregarActivity : AppCompatActivity() {
         }
 
         // Obtiene la opción seleccionada del Spinner y muestra el mensaje de confirmación.
-        val tipoComida = spnTipoComida.selectedItem.toString()
+        val tipoComida = spnTipoComida.selectedItem?.toString().orEmpty()
         Toast.makeText(this, "Buscando: $nombre ($tipoComida)", Toast.LENGTH_LONG).show()
     }
 
