@@ -7,17 +7,24 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class ListaActivity : AppCompatActivity() {
 
     private lateinit var btnIA: ImageButton
     private lateinit var btnAgregar: ImageButton
     private lateinit var btnSalir: ImageButton
+    private lateinit var rvVisitas: RecyclerView
 
-    // Botones de las tarjetas estáticas (para la Actividad 1)
-    private lateinit var btnVerRestaurante1: ImageButton // Nota: En tu XML es un Button, pero usamos View para ser genéricos
-    private lateinit var btnVerRestaurante2: android.widget.Button
-    private lateinit var btnVerRestaurante3: android.widget.Button
+    // Lista de al menos 5 registros coherentes con la app (Indicador 11)
+    private val listaVisitas = listOf(
+        Visita("La Picada de Ñuñoa", "Excelentes porciones y sabor casero.", 12),
+        Visita("Trattoria Bella", "La mejor pasta de la comuna.", 8),
+        Visita("Sushi Norte", "Sushi fresco y bien presentado.", 3),
+        Visita("El Rincón Mapuche", "Cazuela y curanto tradicionales.", 15),
+        Visita("Pizzería Don Salvatore", "Masa madre y horno a leña.", 6)
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,29 +36,21 @@ class ListaActivity : AppCompatActivity() {
             insets
         }
 
-        // Traemos los botones del encabezado
+        // Traemos los componentes del XML
         btnIA = findViewById(R.id.btnIA)
         btnAgregar = findViewById(R.id.btnAgregar)
         btnSalir = findViewById(R.id.btnSalir)
-
-        // Traemos los botones de las tarjetas estáticas
-        btnVerRestaurante1 = findViewById(R.id.btnVerRestaurante1)
-        btnVerRestaurante2 = findViewById(R.id.btnVerRestaurante2)
-        btnVerRestaurante3 = findViewById(R.id.btnVerRestaurante3)
+        rvVisitas = findViewById(R.id.rvVisitas)
 
         // --- Navegación del encabezado ---
-
-        // Abre la IA
         btnIA.setOnClickListener {
             startActivity(Intent(this, IaActivity::class.java))
         }
 
-        // Abre Agregar
         btnAgregar.setOnClickListener {
             startActivity(Intent(this, AgregarActivity::class.java))
         }
 
-        // Cierra la sesión (Para la Actividad 1, esto simula cerrar sesión y volver al Login)
         btnSalir.setOnClickListener {
             val intent = Intent(this, LoginActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -59,30 +58,18 @@ class ListaActivity : AppCompatActivity() {
             finish()
         }
 
-        // --- Interacción con las filas (Tarjetas estáticas para la Actividad 1) ---
-        // En la Actividad 2, esto se reemplazará por el RecyclerView.
+        // --- Configurar el RecyclerView (Indicador 11) ---
+        rvVisitas.layoutManager = LinearLayoutManager(this)
 
-        btnVerRestaurante1.setOnClickListener {
-            abrirDetalle("La Picada de Ñuñoa", "Comida Chilena", "Excelentes porciones y sabor casero.", 5, 12)
+        // Conectamos el adaptador y definimos qué pasa al tocar la fila (Indicador 13)
+        rvVisitas.adapter = VisitaAdapter(listaVisitas) { visita ->
+            val intent = Intent(this, DetalleActivity::class.java)
+            intent.putExtra("EXTRA_NOMBRE", visita.restaurante)
+            intent.putExtra("EXTRA_TIPO", "Reseña")
+            intent.putExtra("EXTRA_COMENTARIO", visita.comentario)
+            intent.putExtra("EXTRA_PUNTAJE", 5)
+            intent.putExtra("EXTRA_VISITAS", visita.visitas)
+            startActivity(intent)
         }
-
-        btnVerRestaurante2.setOnClickListener {
-            abrirDetalle("Trattoria Bella", "Comida Italiana", "La mejor pasta de la comuna.", 4, 8)
-        }
-
-        btnVerRestaurante3.setOnClickListener {
-            abrirDetalle("Sushi Norte", "Comida Asiática", "Sushi fresco y bien presentado.", 5, 3)
-        }
-    }
-
-    // Función auxiliar para abrir el Detalle con los datos de la fila (Indicador 13)
-    private fun abrirDetalle(nombre: String, tipo: String, comentario: String, puntaje: Int, visitas: Int) {
-        val intent = Intent(this, DetalleActivity::class.java)
-        intent.putExtra("EXTRA_NOMBRE", nombre)
-        intent.putExtra("EXTRA_TIPO", tipo)
-        intent.putExtra("EXTRA_COMENTARIO", comentario)
-        intent.putExtra("EXTRA_PUNTAJE", puntaje)
-        intent.putExtra("EXTRA_VISITAS", visitas)
-        startActivity(intent)
     }
 }
