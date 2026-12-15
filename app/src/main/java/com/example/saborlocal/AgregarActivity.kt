@@ -57,6 +57,12 @@ class AgregarActivity : AppCompatActivity() {
             return
         }
 
+        if (comuna.isEmpty()) {
+            edtComuna.error = "Ingresa la comuna"
+            edtComuna.requestFocus()
+            return
+        }
+
         if (comentario.isEmpty()) {
             edtComentario.error = "Escribe tu comentario"
             edtComentario.requestFocus()
