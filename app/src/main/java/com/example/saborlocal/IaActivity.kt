@@ -96,6 +96,7 @@ class IaActivity : AppCompatActivity() {
             try {
                 val respuesta = modelo.generateContent(instruccion)
                 txtRespuestaIA.text = respuesta.text
+                    ?: getString(R.string.ia_error, "Sin respuesta del modelo")
             } catch (e: Exception) {
                 // Sin conexión, sin cuota u otro error: mensaje en la caja y la app no se cierra.
                 txtRespuestaIA.text = getString(R.string.ia_error, e.message)
