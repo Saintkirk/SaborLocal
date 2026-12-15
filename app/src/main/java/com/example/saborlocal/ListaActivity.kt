@@ -11,20 +11,17 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 // Activity principal que muestra la lista de visitas a restaurantes y la navegación superior.
+// ES3: la lista ya no está escrita en el código: se lee desde Firestore en onResume.
 class ListaActivity : AppCompatActivity() {
 
     private lateinit var rvRestaurantes: RecyclerView
+    private lateinit var adapter: VisitaAdapter
 
-    // Lista inicial de al menos 5 registros coherentes con reseñas de restaurantes.
-    private val listaVisitas = listOf(
-        Visita("La Picada de Ñuñoa", "Comida chilena", "Excelentes porciones y sabor casero.", 12),
-        Visita("Trattoria Bella", "Comida italiana", "La mejor pasta de la comuna.", 8),
-        Visita("Sushi Norte", "Comida asiática", "Sushi fresco y bien presentado.", 3),
-        Visita("El Rincón Mapuche", "Comida chilena", "Cazuela y curanto tradicionales.", 15),
-        Visita("Pizzería Don Salvatore", "Comida italiana", "Masa madre y horno a leña.", 6)
-    )
+    // Lista mutable: se llena desde Firestore cada vez que la pantalla vuelve a primer plano.
+    private val listaVisitas = mutableListOf<Visita>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,16 +39,63 @@ class ListaActivity : AppCompatActivity() {
         rvRestaurantes = findViewById(R.id.rvRestaurantes)
         rvRestaurantes.layoutManager = LinearLayoutManager(this)
 
-        // Conecta el adaptador y envía los datos de la fila seleccionada a DetalleActivity.
-        rvRestaurantes.adapter = VisitaAdapter(listaVisitas) { visita ->
+        // Conecta el adaptador: le pasa la lista vacía, el UID de la sesión y la función
+        // que abre el Detalle con TODOS los datos, incluido el id del documento.
+        adapter = VisitaAdapter(listaVisitas, FirebaseAuth.getInstance().currentUser!!.uid) { visita ->
             val intent = Intent(this, DetalleActivity::class.java)
+            intent.putExtra("id", visita.id)
             intent.putExtra("EXTRA_NOMBRE", visita.restaurante)
             intent.putExtra("EXTRA_TIPO", visita.tipoComida)
+            intent.putExtra("EXTRA_COMUNA", visita.comuna)
             intent.putExtra("EXTRA_COMENTARIO", visita.comentario)
-            intent.putExtra("EXTRA_PUNTAJE", 5)
+            intent.putExtra("EXTRA_PUNTAJE", visita.puntaje)
             intent.putExtra("EXTRA_VISITAS", visita.visitas)
             startActivity(intent)
         }
+        rvRestaurantes.adapter = adapter
+    }
+
+    // onResume se ejecuta al aparecer la pantalla: al volver de Agregar o Detalle la lista se recarga.
+    override fun onResume() {
+        super.onResume()
+        cargarDesdeFirestore()
+    }
+
+    // Lee los documentos de usuarios/UID/restaurantes, ordenados por restaurante, y llena la lista.
+    private fun cargarDesdeFirestore() {
+        val uid = FirebaseAuth.getInstance().currentUser!!.uid
+        FirebaseFirestore.getInstance()
+            .collection("usuarios").document(uid)
+            .collection("restaurantes")
+            .orderBy("restaurante")
+            .get()
+            .addOnCompleteListener(this) { entregado ->
+                if (entregado.isSuccessful) {
+                    listaVisitas.clear()
+                    for (documento in entregado.result) {
+                        // Arma cada Visita a mano con los campos del documento.
+                        listaVisitas.add(
+                            Visita(
+                                documento.id,
+                                documento.getString("restaurante") ?: "",
+                                documento.getString("tipoComida") ?: "",
+                                documento.getString("comuna") ?: "",
+                                documento.getString("comentario") ?: "",
+                                (documento.getLong("puntaje") ?: 0L).toInt(),
+                                (documento.getLong("visitas") ?: 0L).toInt()
+                            )
+                        )
+                    }
+                    // Avisa al RecyclerView que los datos cambiaron para que se dibuje de nuevo.
+                    adapter.notifyDataSetChanged()
+                } else {
+                    Toast.makeText(
+                        this,
+                        "Error al leer: ${entregado.exception?.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
     }
 
     // Abre la pantalla de recomendaciones con IA desde el botón btnIA del encabezado.

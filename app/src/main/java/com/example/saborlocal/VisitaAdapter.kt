@@ -5,11 +5,15 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.firestore.FirebaseFirestore
 
-// Adaptador que vincula cada Visita con item_visita.xml, incrementa visitas y abre el detalle.
+// Adaptador que vincula cada Visita con item_visita.xml, incrementa visitas en Firestore y abre el detalle.
+// ES3: recibe el UID para armar la ruta usuarios/UID/restaurantes y guardar el +1 con update().
 class VisitaAdapter(
-    private val lista: List<Visita>,
+    private val lista: MutableList<Visita>,
+    private val uid: String,
     private val onFilaClick: (Visita) -> Unit
 ) : RecyclerView.Adapter<VisitaAdapter.VisitaViewHolder>() {
 
@@ -39,10 +43,25 @@ class VisitaAdapter(
         holder.txtComentario.text = visita.comentario
         holder.txtVisitas.text = "Visitas: ${visita.visitas}"
 
-        // Incrementa el contador mutable de visitas y actualiza el texto en pantalla.
+        // Guarda el +1 en Firestore con update(), usando el ID del documento.
+        // Solo cuando Firestore confirma, actualiza el número en pantalla.
         holder.btnMasVisita.setOnClickListener {
-            visita.visitas += 1
-            holder.txtVisitas.text = "Visitas: ${visita.visitas}"
+            FirebaseFirestore.getInstance()
+                .collection("usuarios").document(uid)
+                .collection("restaurantes").document(visita.id)
+                .update("visitas", visita.visitas + 1)
+                .addOnCompleteListener { entrega ->
+                    if (entrega.isSuccessful) {
+                        visita.visitas += 1
+                        holder.txtVisitas.text = "Visitas: ${visita.visitas}"
+                    } else {
+                        Toast.makeText(
+                            holder.itemView.context,
+                            "No se pudo guardar: ${entrega.exception?.message}",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                }
         }
 
         // Notifica la visita seleccionada para navegar hacia DetalleActivity.
