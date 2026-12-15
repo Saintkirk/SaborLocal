@@ -72,4 +72,11 @@
     <string name="ia_boton">Recomendar</string>
     <string name="ia_etiqueta_respuesta">Tus recomendaciones</string>
     <string name="ia_respuesta_ejemplo">Para un día de lluvia:\n\n1. La Picada de Ñuñoa, pastel de choclo\n2. Trattoria Bella, lasaña casera\n3. Sushi Norte, sopa miso</string>
+
+    <!-- Gemini (ES3, sesión 7) -->
+    <string name="ia_modelo" translatable="false">gemini-3.5-flash-lite</string>
+    <string name="ia_instruccion" translatable="false">Eres un asistente de reseñas de restaurantes. Responde solo en español, con lenguaje respetuoso y sin formato Markdown. Usa ÚNICAMENTE los restaurantes de esta lista, no inventes otros: %2$s. La persona pregunta: %1$s. Recomienda dónde ir según lo que quiere comer y explica por qué.</string>
+    <string name="ia_pensando">Leyendo tus restaurantes guardados y pensando tu recomendación…</string>
+    <string name="ia_sin_registros">Aún no tienes restaurantes guardados. Agrega algunos desde Nueva Reseña y vuelve a preguntar.</string>
+    <string name="ia_error">No pude responder: %1$s</string>
 </resources>
